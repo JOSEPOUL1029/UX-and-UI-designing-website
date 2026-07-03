@@ -1,0 +1,379 @@
+/* ===================================================================
+   Joseph Paul — Designer Portfolio
+   Design language: the artboard/canvas chrome of a design app —
+   rulers, coordinate readouts, layer rows — because that is the
+   actual world Joseph works in every day (Photoshop, Blender, Canva).
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --canvas:      #EDEDF1;
+  --canvas-dim:  #E3E4E8;
+  --panel:       #FFFFFF;
+  --ink:         #1B1D21;
+  --ink-soft:    #61646D;
+  --line:        #D3D5DB;
+  --line-strong: #B7BAC2;
+  --ps:          #2D9CDB;   /* Photoshop-blue accent  */
+  --ps-deep:     #1B7FB8;
+  --bl:          #E8790C;   /* Blender-orange accent  */
+
+  --display: 'Space Grotesk', sans-serif;
+  --body:    'Inter', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --ruler-size: 22px;
+}
+
+*{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--body);
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{ color:inherit; text-decoration:none; }
+
+::selection{ background:var(--ps); color:#fff; }
+
+/* ---------- Ruler chrome (signature element) ---------- */
+.ruler-top{
+  height:var(--ruler-size);
+  background:
+    repeating-linear-gradient(90deg,
+      var(--line-strong) 0 1px,
+      transparent 1px 10px),
+    var(--panel);
+  border-bottom:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.ruler-top::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(90deg,
+      var(--ink-soft) 0 1.5px, transparent 1.5px 50px);
+  opacity:.35;
+}
+.ruler-corner{
+  width:var(--ruler-size); height:var(--ruler-size);
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+  flex:0 0 auto;
+}
+.ruler-row{ display:flex; }
+.ruler-left{
+  width:var(--ruler-size);
+  flex:0 0 auto;
+  background:
+    repeating-linear-gradient(0deg,
+      var(--line-strong) 0 1px, transparent 1px 10px),
+    var(--panel);
+  border-right:1px solid var(--line);
+}
+
+/* coordinate / meta readout, mimics a design-tool status chip */
+.coord-chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.02em;
+  color:var(--ink-soft);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:.25rem .55rem;
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+}
+.coord-chip .dot{ width:6px; height:6px; border-radius:50%; background:var(--ps); }
+
+/* ---------- Layer label — used above every major section ---------- */
+.layer-label{
+  display:flex; align-items:center; gap:.6rem;
+  font-family:var(--mono);
+  font-size:.75rem;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin:0 0 1.25rem;
+}
+.layer-label .eye{ opacity:.55; }
+.layer-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-jp{
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  padding:.9rem 0;
+}
+.navbar-jp .brand{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.15rem;
+  letter-spacing:-.01em;
+}
+.navbar-jp .brand .ext{
+  font-family:var(--mono);
+  font-weight:400;
+  font-size:.7rem;
+  color:var(--ps);
+  border:1px solid var(--ps);
+  border-radius:3px;
+  padding:.05rem .3rem;
+  margin-left:.4rem;
+  vertical-align:middle;
+}
+.navbar-jp .nav-link{
+  font-family:var(--mono);
+  font-size:.82rem;
+  color:var(--ink-soft) !important;
+  padding:.5rem .9rem !important;
+  position:relative;
+}
+.navbar-jp .nav-link.active,
+.navbar-jp .nav-link:hover{ color:var(--ink) !important; }
+.navbar-jp .nav-link.active::before{
+  content:"▸ ";
+  color:var(--ps);
+}
+
+/* ---------- Buttons ---------- */
+.btn-ps{
+  background:var(--ps);
+  border:1px solid var(--ps-deep);
+  color:#fff;
+  font-family:var(--mono);
+  font-size:.85rem;
+  padding:.65rem 1.3rem;
+  border-radius:3px;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn-ps:hover{ background:var(--ps-deep); color:#fff; transform:translateY(-1px); }
+
+.btn-outline-jp{
+  background:transparent;
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  font-family:var(--mono);
+  font-size:.85rem;
+  padding:.65rem 1.3rem;
+  border-radius:3px;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.btn-outline-jp:hover{ border-color:var(--ink); color:var(--ink); transform:translateY(-1px); }
+
+/* ---------- Hero (home) ---------- */
+.hero-canvas{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:clamp(2rem,6vw,4.5rem) clamp(1.25rem,5vw,3.5rem);
+  position:relative;
+  overflow:hidden;
+}
+.hero-eyebrow{
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--ps-deep);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.hero-name{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.6rem,7vw,5.2rem);
+  line-height:.98;
+  letter-spacing:-.02em;
+  margin:.4rem 0 .6rem;
+}
+.hero-name .accent{ color:var(--ps); }
+.hero-role{
+  font-family:var(--body);
+  font-size:clamp(1.05rem,2.4vw,1.4rem);
+  color:var(--ink-soft);
+  max-width:36rem;
+}
+.tool-chip{
+  font-family:var(--mono);
+  font-size:.78rem;
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  padding:.35rem .85rem;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  background:var(--canvas);
+}
+.tool-chip .sw{ width:8px; height:8px; border-radius:2px; }
+
+/* ---------- Layer panel (about) ---------- */
+.layers-panel{
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--panel);
+  overflow:hidden;
+}
+.layer-row{
+  display:flex; align-items:center; gap:.9rem;
+  padding:.85rem 1.1rem;
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:.85rem;
+}
+.layer-row:last-child{ border-bottom:none; }
+.layer-row .eye-ico{ opacity:.5; width:16px; }
+.layer-row .swatch{
+  width:14px; height:14px; border-radius:3px; flex:0 0 auto;
+}
+.layer-row .name{ flex:1; color:var(--ink); }
+.layer-row .pct{ color:var(--ink-soft); font-size:.78rem; }
+
+/* ---------- Service / tool cards ---------- */
+.tool-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:1.6rem;
+  height:100%;
+  transition:border-color .15s ease, transform .15s ease;
+  position:relative;
+}
+.tool-card:hover{ border-color:var(--ink-soft); transform:translateY(-3px); }
+.tool-card .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  color:var(--ink-soft);
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.tool-card h3{
+  font-family:var(--display);
+  font-size:1.25rem;
+  margin:.5rem 0 .6rem;
+}
+.tool-card p{ color:var(--ink-soft); font-size:.92rem; margin-bottom:0; }
+.tool-card .icon-bar{
+  width:38px; height:6px; border-radius:3px; margin-bottom:1rem;
+}
+
+/* ---------- Gallery / artboards ---------- */
+.artboard{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.artboard:hover{ transform:translateY(-4px); box-shadow:0 10px 26px rgba(27,29,33,.09); }
+.artboard .frame{
+  aspect-ratio:4/3;
+  overflow:hidden;
+  position:relative;
+  background:var(--canvas-dim);
+}
+.artboard .frame img{
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+}
+.artboard .meta{
+  padding:.7rem .9rem;
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--ink-soft);
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid var(--line);
+}
+.artboard .meta .file{ color:var(--ink); }
+
+/* ---------- Contact ---------- */
+.contact-card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:1.3rem 1.4rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  transition:border-color .15s ease, transform .15s ease;
+}
+.contact-card:hover{ border-color:var(--ps); transform:translateX(3px); }
+.contact-card .ic{
+  width:42px; height:42px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--canvas);
+  font-size:1.15rem;
+  flex:0 0 auto;
+}
+.contact-card .lbl{
+  font-family:var(--mono);
+  font-size:.7rem;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.contact-card .val{ font-weight:600; font-size:.98rem; }
+
+.form-jp label{
+  font-family:var(--mono);
+  font-size:.75rem;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--ink-soft);
+  margin-bottom:.35rem;
+}
+.form-jp .form-control{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:.7rem .85rem;
+  font-family:var(--body);
+}
+.form-jp .form-control:focus{
+  border-color:var(--ps);
+  box-shadow:0 0 0 3px rgba(45,156,219,.15);
+}
+
+/* ---------- Footer ---------- */
+.footer-jp{
+  border-top:1px solid var(--line);
+  padding:2rem 0;
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--ink-soft);
+}
+.footer-jp a:hover{ color:var(--ps); }
+
+/* ---------- Section spacing ---------- */
+.section{ padding:clamp(2.5rem,6vw,5rem) 0; }
+
+/* ---------- Focus visibility ---------- */
+a:focus-visible, button:focus-visible, .form-control:focus-visible{
+  outline:2px solid var(--ps);
+  outline-offset:2px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* ---------- Responsive ruler hide on small screens ---------- */
+@media (max-width: 575.98px){
+  :root{ --ruler-size:14px; }
+  .hero-name{ font-size:2.2rem; }
+}
